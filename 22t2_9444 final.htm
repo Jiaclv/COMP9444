@@ -1,0 +1,69 @@
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0,user-scalable=no">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="keywords" content="数据万象,文档预览">
+    <meta name="description" content="">
+    <title>腾讯云-数据万象-文档预览</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            margin: 0;
+            height: 100%;
+
+            touch-action: manipulation;
+        }
+
+        iframe {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+<script src="https://previewcdn.myqcloud.com/weboffice/jssdk/sdk-template-v0.1.3.combine.js"></script>
+<script>
+  var token = '{{PREVIEW_TOKEN}}';
+  var expiresIn = '3000';
+  var PREVIEW_URL = 'https://prvsh.myqcloud.com/office/f/wechatapppro-1252524126_a5f99ea25fe489a5ba53d69ef2a6a469064999f5?_w_provider=CvoBCkB3ZWNoYXRhcHBwcm8tMTI1MjUyNDEyNl9hNWY5OWVhMjVmZTQ4OWE1YmE1M2Q2OWVmMmE2YTQ2OTA2NDk5OWY1EgQucGRmGAEg0Lu4ASoAMPv+msAGOgBAAEqAAefR1Mb4E7ESyfLbPKgIpuMQBlJVctMr3Og1ahKX4g0YWCAy3/2TKfDig1IDe8tttbpH4ACAhBzF5BG6kudOuMIr7L6Yo2wk4CgyoxnRlNA8tESNO73cWkpxH1nfHWVpi2X6wZH/a0ydhak1tqZKFq/17ddcDz2YajKEHxkwtpI4UABaCggAEAAYASAAKABiAggAcggIABAAGAAiABIlChd3ZWNoYXRhcHBwcm8tMTI1MjUyNDEyNhICY2kaBHJlYWQiABpACjxodHRwczovL3dlY2hhdGFwcHByby0xMjUyNTI0MTI2LmNvcy5hcC1zaGFuZ2hhaS5teXFjbG91ZC5jb20QAA%3D%3D&_w_sign=54ba81fbeaf61cd50303fc7f444b81eda9e867ed';
+  var json_params = '';
+  var html_title = '';
+
+  if (html_title) document.title = html_title;
+    var instance = COSDocPreviewSDK.config({
+        mount: document.querySelector('body'),
+        mode: 'simple',
+        url: PREVIEW_URL,
+        customConfigStr: json_params
+  });
+
+  var bucketOrDomain = location.host.replace(/^([a-z\d-]+-\d+)\.cos\.[a-z\d-]+\.(myqcloud\.com|tencentcos\.cn)$/, '$1');
+  var aegis = new Aegis({
+    id: 'qrwHuIvsnsYJihLQCq',
+    uin: bucketOrDomain,
+    reportApiSpeed: false,
+    reportAssetSpeed: true,
+    spa: false,
+    hostUrl: 'https://rumt-zh.com'
+  });
+  instance.on('fileOpen', function(data) {
+    if (window.performance && window.performance.timeOrigin) {
+      var costTime = Math.round(Date.now() - window.performance.timeOrigin);
+      aegis.reportTime('fileOpen', costTime);
+      console.log('fileOpen cost: ' + costTime + 'ms');
+    } else {
+      console.log('fileOpen');
+    }
+  });
+</script>
+</body>
+</html>
